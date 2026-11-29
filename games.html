@@ -70,11 +70,6 @@
       box-shadow: 0 4px 18px rgba(233,69,96,0.4);
     }
     .top-btn.home:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233,69,96,0.6); }
-    .top-btn.info {
-      background: linear-gradient(135deg, #3a3a5c, #24243e);
-      color: #fff; border: 1px solid var(--glass-border);
-    }
-    .top-btn.info:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
     .top-btn svg { width: 16px; height: 16px; }
 
     .content { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; text-align: center; }
@@ -130,37 +125,6 @@
     .footer { margin-top: 56px; color: #777; font-size: 13px; line-height: 1.9; text-align: center; }
     .footer a { color: #a0a0b8; text-decoration: none; border-bottom: 1px solid transparent; transition: all 0.2s; }
     .footer a:hover { color: #fff; border-bottom-color: #fff; }
-
-    /* Модалка */
-    .modal-overlay {
-      position: fixed; inset: 0; z-index: 100;
-      background: rgba(0,0,0,0.6);
-      backdrop-filter: blur(6px);
-      display: none; align-items: center; justify-content: center;
-      padding: 20px;
-    }
-    .modal-overlay.active { display: flex; animation: fadeIn 0.2s ease; }
-    .modal {
-      max-width: 480px; width: 100%;
-      background: linear-gradient(135deg, #1a1830, #24243e);
-      border: 1px solid var(--glass-border);
-      border-radius: 20px;
-      padding: 28px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
-      position: relative;
-    }
-    .modal h3 { color: var(--pink); font-size: 22px; margin-bottom: 14px; padding-right: 30px; }
-    .modal p { color: #ccc; line-height: 1.7; margin-bottom: 10px; font-size: 15px; }
-    .modal ul { margin: 10px 0 16px 22px; color: #ccc; line-height: 1.7; }
-    .modal-close {
-      position: absolute; top: 14px; right: 14px;
-      width: 32px; height: 32px; border-radius: 50%;
-      background: rgba(255,255,255,0.1); color: #fff;
-      border: none; cursor: pointer; font-size: 18px;
-      display: flex; align-items: center; justify-content: center;
-    }
-    .modal-close:hover { background: var(--pink); }
-    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
   </style>
 </head>
 <body>
@@ -170,11 +134,6 @@
       <button class="lang-btn" onclick="setLang('ru', this)">RU</button>
       <button class="lang-btn" onclick="setLang('en', this)">EN</button>
     </div>
-    <button class="top-btn info" onclick="openInfo()">
-      <span style="font-size:16px;line-height:1;">🇷🇺</span>
-      <svg viewBox="0 0 24 24" fill="currentColor" style="width:14px;height:14px;"><path d="M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/></svg>
-      <span data-ru="Важно" data-en="Important">Важно</span>
-    </button>
     <a href="https://www.donationalerts.com/r/nversegames" target="_blank" rel="noopener" class="top-btn support">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.7 1.3 4.5 2.6.8-1.3 2.3-2.6 4.5-2.6 3.7 0 5.6 3.9 4 7.3C19.5 16.4 12 21 12 21z"/></svg>
       <span data-ru="Поддержать" data-en="Support">Поддержать</span>
@@ -190,9 +149,9 @@
     <p class="subtitle" data-ru="Выбери игру и играй прямо в браузере." data-en="Pick a game and play right in your browser.">Выбери игру и играй прямо в браузере.</p>
 
     <div class="games-grid">
-      <a href="https://nversegames.github.io/BoardGamesByNVerse/" class="game-card">
+      <a href="https://boardgamesbynverse.nversegames0-16e.workers.dev/" class="game-card">
         <span class="game-badge" data-ru="Настольные" data-en="Board">Настольные</span>
-        <div class="game-title">BoardGames</div>
+        <div class="game-title">Board Games</div>
         <div class="game-desc" data-ru="Коллекция настольных игр: шашки, шахматы и другие." data-en="Collection of board games: checkers, chess and more.">Коллекция настольных игр: шашки, шахматы и другие.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
@@ -204,13 +163,27 @@
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
 
-      <a href="https://nversegames.github.io/voxelcraft/" class="game-card">
+      <a href="https://voxelverse.nversegames0-16e.workers.dev/" class="game-card">
         <span class="game-badge" data-ru="Песочница" data-en="Sandbox">Песочница</span>
-        <div class="game-title">Voxelcraft</div>
+        <div class="game-title">Voxel Verse</div>
         <div class="game-desc" data-ru="Строй, исследуй и создавай свой мир из вокселей." data-en="Build, explore and create your own voxel world.">Строй, исследуй и создавай свой мир из вокселей.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
+
+      <a href=https://blockmerge.nversegames0-16e.workers.dev/" class="game-card">
+        <span class="game-badge" data-ru="Песочница" data-en="Sandbox">Песочница</span>
+        <div class="game-title">Block Merge</div>
+        <div class="game-desc" data-ru="Тетрис в который можно играть c другом! Ломай блоки набирай очки и побеждай!" data-en="Tetris that you can play with a friend! Break the blocks, score points, and win!">Тетрис в который можно играть c другом! Ломай блоки набирай очки и побеждай!</div>
+        <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
+      </a>
     </div>
+
+      <a href="https://voxelverse.nversegames0-16e.workers.dev/" class="game-card">
+        <span class="game-badge" data-ru="Песочница" data-en="Sandbox">Песочница</span>
+        <div class="game-title">Pastura</div>
+        <div class="game-desc" data-ru="Карточная игра с рейтингом и интерестными правилами." data-en="A card game with a rating and interesting rules.">Карточная игра с рейтингом и интерестными правилами.</div>
+        <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
+      </a>
 
     <div class="footer">
       <div>© 2026 NVerse Games</div>
@@ -219,21 +192,6 @@
         &nbsp;·&nbsp;
         <a href="terms.html" data-ru="Условия использования" data-en="Terms of Service">Условия использования</a>
       </div>
-    </div>
-  </div>
-
-  <!-- Модалка -->
-  <div class="modal-overlay" id="infoModal" onclick="if(event.target===this)closeInfo()">
-    <div class="modal">
-      <button class="modal-close" onclick="closeInfo()">×</button>
-      <h3 data-ru="⚠️ Важно для игроков из РФ" data-en="⚠️ Important for players from Russia">⚠️ Важно для игроков из РФ</h3>
-      <p data-ru="Из-за блокировок большинство наших игр может не работать без дополнительных настроек." data-en="Due to blocking, most of our games may not work without additional settings.">Из-за блокировок большинство наших игр может не работать без дополнительных настроек.</p>
-      <p data-ru="Пожалуйста, включите одно из:" data-en="Please enable one of the following:">Пожалуйста, включите одно из:</p>
-      <ul>
-        <li data-ru="VPN (любой стабильный сервис)" data-en="VPN (any stable service)">VPN (любой стабильный сервис)</li>
-        <li data-ru="DNS-сервер (например, Cloudflare 1.1.1.1 или Google 8.8.8.8)" data-en="DNS server (e.g., Cloudflare 1.1.1.1 or Google 8.8.8.8)">DNS-сервер (например, Cloudflare 1.1.1.1 или Google 8.8.8.8)</li>
-      </ul>
-      <p data-ru="После включения обновите страницу. Спасибо за понимание!" data-en="After enabling, refresh the page. Thanks for understanding!">После включения обновите страницу. Спасибо за понимание!</p>
     </div>
   </div>
 
@@ -255,14 +213,6 @@
     if (saved === 'ru') btns[0].classList.add('active');
     else btns[1].classList.add('active');
     applyLang(saved);
-
-    function openInfo() {
-      document.getElementById('infoModal').classList.add('active');
-    }
-    function closeInfo() {
-      document.getElementById('infoModal').classList.remove('active');
-    }
-    document.addEventListener('keydown', e => { if (e.key === 'Escape') closeInfo(); });
   </script>
 </body>
 </html>
