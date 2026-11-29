@@ -36,7 +36,6 @@
     }
     @keyframes floatA { 0%,100% { transform: translate(0,0); } 50% { transform: translate(8vmax,6vmax); } }
     @keyframes floatB { 0%,100% { transform: translate(0,0); } 50% { transform: translate(-8vmax,-6vmax); } }
-
     .topbar {
       position: fixed; top: 20px; right: 20px; z-index: 50;
       display: flex; gap: 12px; align-items: center;
@@ -71,7 +70,6 @@
     }
     .top-btn.home:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(233,69,96,0.6); }
     .top-btn svg { width: 16px; height: 16px; }
-
     .content { position: relative; z-index: 1; max-width: 1000px; margin: 0 auto; text-align: center; }
     h1 {
       font-size: clamp(36px, 6vw, 64px);
@@ -82,7 +80,6 @@
       margin-bottom: 12px;
     }
     .subtitle { font-size: 16px; color: #aaa; margin-bottom: 40px; max-width: 520px; margin-left: auto; margin-right: auto; }
-
     .games-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -121,14 +118,12 @@
       margin-top: 18px; font-size: 14px; color: var(--pink); font-weight: 700;
       display: inline-flex; align-items: center; gap: 6px;
     }
-
     .footer { margin-top: 56px; color: #777; font-size: 13px; line-height: 1.9; text-align: center; }
     .footer a { color: #a0a0b8; text-decoration: none; border-bottom: 1px solid transparent; transition: all 0.2s; }
     .footer a:hover { color: #fff; border-bottom-color: #fff; }
   </style>
 </head>
 <body>
-
   <div class="topbar">
     <div class="lang-switch">
       <button class="lang-btn" onclick="setLang('ru', this)">RU</button>
@@ -143,11 +138,9 @@
       <span data-ru="На главную" data-en="Home">На главную</span>
     </a>
   </div>
-
   <div class="content">
     <h1 data-ru="Наши игры" data-en="Our Games">Наши игры</h1>
     <p class="subtitle" data-ru="Выбери игру и играй прямо в браузере." data-en="Pick a game and play right in your browser.">Выбери игру и играй прямо в браузере.</p>
-
     <div class="games-grid">
       <a href="https://boardgamesbynverse.nversegames0-16e.workers.dev/" class="game-card">
         <span class="game-badge" data-ru="Настольные" data-en="Board">Настольные</span>
@@ -155,39 +148,40 @@
         <div class="game-desc" data-ru="Коллекция настольных игр: шашки, шахматы и другие." data-en="Collection of board games: checkers, chess and more.">Коллекция настольных игр: шашки, шахматы и другие.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
-
       <a href="https://nversegames.github.io/FerroidDefense/" class="game-card">
         <span class="game-badge pink" data-ru="Экшен" data-en="Action">Экшен</span>
         <div class="game-title">Ferroid Defense</div>
         <div class="game-desc" data-ru="Защищай базу от атакующих монстров." data-en="Defend your base from attacking monsters.">Защищай базу от атакующих монстров.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
-
       <a href="https://voxelverse.nversegames0-16e.workers.dev/" class="game-card">
         <span class="game-badge" data-ru="Песочница" data-en="Sandbox">Песочница</span>
         <div class="game-title">Voxel Verse</div>
         <div class="game-desc" data-ru="Строй, исследуй и создавай свой мир из вокселей." data-en="Build, explore and create your own voxel world.">Строй, исследуй и создавай свой мир из вокселей.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
-
-      <a href=https://blockmerge.nversegames0-16e.workers.dev/" class="game-card">
+      <a href="https://blockmerge.nversegames0-16e.workers.dev/" class="game-card">
         <span class="game-badge" data-ru="Песочница" data-en="Sandbox">Песочница</span>
         <div class="game-title">Block Merge</div>
-        <div class="game-desc" data-ru="тетрис в который можно играть онлайн!" data-en="Build, explore and create your own voxel world.">Строй, исследуй и создавай свой мир из вокселей.</div>
+        <div class="game-desc" data-ru="Захватывающая игра про тетрис, в которую можно играть с друзьями!" data-en="An exciting Tetris game you can play with friends!">Захватывающая игра про тетрис, в которую можно играть с друзьями!</div>
+        <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
+      </a>
+      <a href="https://ozokeet-expedition.nversegames0-16e.workers.dev/" class="game-card">
+        <span class="game-badge pink" data-ru="Приключение" data-en="Adventure">Приключение</span>
+        <div class="game-title">OzoKeet Expedition</div>
+        <div class="game-desc" data-ru="Игра от первого лица. С детства мечтал стать космонавтом, и у тебя получилось. Сражайся с монстрами!" data-en="First-person game. Dreamed of being an astronaut since childhood, and made it happen. Fight monsters!">Игра от первого лица. С детства мечтал стать космонавтом, и у тебя получилось. Сражайся с монстрами!</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
     </div>
-
     <div class="footer">
       <div>© 2026 NVerse Games</div>
       <div style="margin-top:14px;">
         <a href="privacy-policy.html" data-ru="Политика конфиденциальности" data-en="Privacy Policy">Политика конфиденциальности</a>
-        &nbsp;·&nbsp;
+         · 
         <a href="terms.html" data-ru="Условия использования" data-en="Terms of Service">Условия использования</a>
       </div>
     </div>
   </div>
-
   <script>
     function setLang(lang, btn) {
       document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
