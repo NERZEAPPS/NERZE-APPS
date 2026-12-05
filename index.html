@@ -3,8 +3,31 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>NERZE</title>
+  
+  <!-- Основное -->
+  <title>NERZE — Бесплатные браузерные игры онлайн</title>
+  <meta name="description" content="NERZE — независимая студия браузерных игр. Играй бесплатно прямо в браузере: Pastura, Block Merge, Surpa Verse, Ferroid Defense, OzoKeet Expedition и другие. Без скачивания, без регистрации.">
+  <meta name="keywords" content="браузерные игры, бесплатные игры, NERZE, Pastura, Block Merge, Surpa Verse, Ferroid Defense, OzoKeet Expedition, онлайн игры">
+  <meta name="author" content="NERZE">
+  
+  <!-- Иконка сайта (Favicon) -->
+  <link rel="icon" type="image/png" href="NERZELogo.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
+  <link rel="apple-touch-icon" href="NERZELogo.png">
+
+  <!-- Open Graph (для Telegram, VK, Discord) -->
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://nerze.ru">
+  <meta property="og:title" content="NERZE — Бесплатные браузерные игры">
+  <meta property="og:description" content="Играй бесплатно прямо в браузере: Pastura, Block Merge, Surpa Verse, Ferroid Defense и другие. Без скачивания.">
+  <meta property="og:image" content="NERZELogo.png">
+  
+  <!-- Twitter -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="NERZE — Бесплатные браузерные игры">
+  <meta name="twitter:description" content="Играй бесплатно прямо в браузере: Pastura, Block Merge, Surpa Verse, Ferroid Defense и другие.">
+  <meta name="twitter:image" content="NERZELogo.png">
+
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
     :root {
@@ -125,7 +148,6 @@
     .footer a { color: #a0a0b8; text-decoration: none; border-bottom: 1px solid transparent; transition: all 0.2s; }
     .footer a:hover { color: #fff; border-bottom-color: #fff; }
 
-    /* Модалка */
     .modal-overlay {
       position: fixed; inset: 0; z-index: 100;
       background: rgba(0,0,0,0.6);
@@ -181,7 +203,7 @@
 
   <section class="scene">
     <div class="logo">
-      <img src="https://raw.githubusercontent.com/nerzeapps/nerze-apps/main/NERZELogo.png" alt="NERZE Logo">
+      <img src="NERZELogo.png" alt="NERZE Logo">
     </div>
 
     <h1 data-ru="NERZE" data-en="NERZE">NERZE</h1>
@@ -204,7 +226,6 @@
     </div>
   </section>
 
-  <!-- Модалка -->
   <div class="modal-overlay" id="infoModal" onclick="if(event.target===this)closeInfo()">
     <div class="modal">
       <button class="modal-close" onclick="closeInfo()">×</button>
