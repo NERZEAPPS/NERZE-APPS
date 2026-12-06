@@ -4,17 +4,14 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   
-  <!-- Основное -->
   <title>Наши игры — NERZE</title>
   <meta name="description" content="Список всех игр от NERZE: Pastura, Block Merge, Surpa Verse, Ferroid Defense, OzoKeet Expedition и другие. Играй бесплатно прямо в браузере.">
   <meta name="keywords" content="NERZE игры, браузерные игры, Pastura, Block Merge, Surpa Verse, Ferroid Defense, OzoKeet Expedition">
 
-  <!-- Иконка -->
   <link rel="icon" type="image/png" href="NERZELogo.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
   <link rel="apple-touch-icon" href="NERZELogo.png">
 
-  <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://nerze.ru/games.html">
   <meta property="og:title" content="Наши игры — NERZE">
@@ -98,7 +95,44 @@
       -webkit-text-fill-color: transparent;
       margin-bottom: 12px;
     }
-    .subtitle { font-size: 16px; color: #aaa; margin-bottom: 40px; max-width: 520px; margin-left: auto; margin-right: auto; }
+    .subtitle { font-size: 16px; color: #aaa; margin-bottom: 28px; max-width: 520px; margin-left: auto; margin-right: auto; }
+
+    .filters {
+      display: flex; flex-wrap: wrap; gap: 10px; justify-content: center;
+      margin-bottom: 36px;
+    }
+    .filter-btn {
+      display: inline-flex; align-items: center; gap: 8px;
+      padding: 9px 18px;
+      background: var(--glass); color: #ddd;
+      border: 1px solid var(--glass-border);
+      border-radius: 999px; cursor: pointer;
+      font-size: 14px; font-weight: 600;
+      backdrop-filter: blur(10px);
+      transition: all 0.25s ease;
+    }
+    .filter-btn:hover { color: #fff; transform: translateY(-2px); }
+    .filter-btn .dot {
+      width: 9px; height: 9px; border-radius: 50%;
+      background: currentColor; display: inline-block;
+    }
+    .filter-btn[data-filter="all"] { --c: #fff; }
+    .filter-btn[data-filter="action"] { --c: #e94560; }
+    .filter-btn[data-filter="board"] { --c: #4ea8de; }
+    .filter-btn[data-filter="sandbox"] { --c: #f4c95d; }
+    .filter-btn[data-filter="adventure"] { --c: #a06cd5; }
+    .filter-btn .dot { background: var(--c); }
+    .filter-btn.active {
+      color: #fff;
+      background: color-mix(in srgb, var(--c) 22%, transparent);
+      border-color: var(--c);
+      box-shadow: 0 0 18px color-mix(in srgb, var(--c) 45%, transparent);
+    }
+    .filter-btn[data-filter="all"].active {
+      background: rgba(255,255,255,0.14);
+      border-color: rgba(255,255,255,0.5);
+      box-shadow: 0 0 18px rgba(255,255,255,0.25);
+    }
 
     .games-grid {
       display: grid;
@@ -123,15 +157,30 @@
     }
     .game-card:hover { transform: translateY(-6px); border-color: var(--pink); box-shadow: 0 16px 40px rgba(233,69,96,0.3); }
     .game-card:hover::before { opacity: 1; }
+    .game-card.hidden { display: none; }
+
     .game-badge {
       display: inline-block; padding: 4px 10px;
-      background: rgba(78,204,163,0.15); color: var(--teal);
-      border: 1px solid rgba(78,204,163,0.4);
       border-radius: 999px; font-size: 11px; font-weight: 700;
       text-transform: uppercase; letter-spacing: 0.5px;
       margin-bottom: 12px; align-self: flex-start;
     }
-    .game-badge.pink { background: rgba(233,69,96,0.15); color: var(--pink); border-color: rgba(233,69,96,0.4); }
+    .game-badge.action {
+      background: rgba(233,69,96,0.15); color: #e94560;
+      border: 1px solid rgba(233,69,96,0.4);
+    }
+    .game-badge.board {
+      background: rgba(78,168,222,0.15); color: #4ea8de;
+      border: 1px solid rgba(78,168,222,0.4);
+    }
+    .game-badge.sandbox {
+      background: rgba(244,201,93,0.15); color: #f4c95d;
+      border: 1px solid rgba(244,201,93,0.4);
+    }
+    .game-badge.adventure {
+      background: rgba(160,108,213,0.15); color: #a06cd5;
+      border: 1px solid rgba(160,108,213,0.4);
+    }
     .game-title { font-size: 22px; font-weight: 800; margin-bottom: 6px; }
     .game-desc { font-size: 14px; color: #bbb; line-height: 1.6; }
     .game-arrow {
@@ -165,58 +214,66 @@
     <h1 data-ru="Наши приложения" data-en="Our Games">Наши приложения</h1>
     <p class="subtitle" data-ru="Выбери игру и играй прямо в браузере." data-en="Pick a game and play right in your browser.">Выбери игру и играй прямо в браузере.</p>
 
-    <div class="games-grid">
-      <a href="https://hardwire.nerze.ru" class="game-card">
-        <span class="game-badge" data-ru="Экшен" data-en="Action">Экшен</span>
+    <div class="filters" id="filters">
+      <button class="filter-btn active" data-filter="all"><span class="dot"></span><span data-ru="Все" data-en="All">Все</span></button>
+      <button class="filter-btn" data-filter="action"><span class="dot"></span><span data-ru="Экшен" data-en="Action">Экшен</span></button>
+      <button class="filter-btn" data-filter="board"><span class="dot"></span><span data-ru="Настольные" data-en="Board">Настольные</span></button>
+      <button class="filter-btn" data-filter="sandbox"><span class="dot"></span><span data-ru="Песочница" data-en="Sandbox">Песочница</span></button>
+      <button class="filter-btn" data-filter="adventure"><span class="dot"></span><span data-ru="Приключение" data-en="Adventure">Приключение</span></button>
+    </div>
+
+    <div class="games-grid" id="games-grid">
+      <a href="https://hardwire.nerze.ru" class="game-card" data-genre="action">
+        <span class="game-badge action" data-ru="Экшен" data-en="Action">Экшен</span>
         <div class="game-title">HardWire</div>
-        <div class="game-desc" data-ru="Шутер с рейтингом для игры с дурзьями." data-en="A shooter with a rating system for playing with friends.">Шутер с рейтингом для игры с дурзьями.</div>
+        <div class="game-desc" data-ru="Шутер с рейтингом для игры с друзьями." data-en="A shooter with a rating system for playing with friends.">Шутер с рейтингом для игры с друзьями.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
       
-      <a href="https://boardgamesbynverse.nerze.ru" class="game-card">
-        <span class="game-badge" data-ru="Настольные" data-en="Board">Настольные</span>
+      <a href="https://boardgamesbynverse.nerze.ru" class="game-card" data-genre="board">
+        <span class="game-badge board" data-ru="Настольные" data-en="Board">Настольные</span>
         <div class="game-title">Board Games</div>
         <div class="game-desc" data-ru="Коллекция настольных игр: шашки, шахматы и другие." data-en="Collection of board games: checkers, chess and more.">Коллекция настольных игр: шашки, шахматы и другие.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
 
-      <a href="https://nerzeapps.github.io/FerroidDefense/" class="game-card">
-        <span class="game-badge pink" data-ru="Экшен" data-en="Action">Экшен</span>
+      <a href="https://nerzeapps.github.io/FerroidDefense/" class="game-card" data-genre="action">
+        <span class="game-badge action" data-ru="Экшен" data-en="Action">Экшен</span>
         <div class="game-title">Ferroid Defense</div>
         <div class="game-desc" data-ru="Защищай базу от атакующих монстров." data-en="Defend your base from attacking monsters.">Защищай базу от атакующих монстров.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
 
-      <a href="https://Quizyleany.nerze.ru" class="game-card">
-        <span class="game-badge pink" data-ru="Приключение" data-en="Adventure">Приключение</span>
+      <a href="https://Quizyleany.nerze.ru" class="game-card" data-genre="adventure">
+        <span class="game-badge adventure" data-ru="Приключение" data-en="Adventure">Приключение</span>
         <div class="game-title">Quizyleany</div>
-        <div class="game-desc" data-ru="Учи иностранный язык легко и весело. Играть можно одному и с друзьями!" data-en="Learn a foreign language easily and fun. You can play alone or with friends!">Учи иностранный язык легко и весело. Играть можно одному и с друзьями!</div>
+        <div class="game-desc" data-ru="Учи иностранный язык легко и весело. Играть можно одному и с друзьями!" data-en="Learn a foreign language easily and with fun. You can play alone or with friends!">Учи иностранный язык легко и весело. Играть можно одному и с друзьями!</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
 
-      <a href="https://surpaverse.nerze.ru" class="game-card">
-        <span class="game-badge" data-ru="Песочница" data-en="Sandbox">Песочница</span>
+      <a href="https://surpaverse.nerze.ru" class="game-card" data-genre="sandbox">
+        <span class="game-badge sandbox" data-ru="Песочница" data-en="Sandbox">Песочница</span>
         <div class="game-title">Surpa Verse</div>
-        <div class="game-desc" data-ru="Строй, исследуй и создавай свой мир из кубиков и свободного мира." data-en="Build, explore, and create your own world using cubes and a free world.">Строй, исследуй и создавай свой мир из кубиков и свободного мира.</div>
+        <div class="game-desc" data-ru="Строй, исследуй и создавай свой мир из кубиков в свободной песочнице." data-en="Build, explore, and create your own world using cubes in a free sandbox.">Строй, исследуй и создавай свой мир из кубиков в свободной песочнице.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
 
-      <a href="https://blockmerge.nerze.ru" class="game-card">
-        <span class="game-badge" data-ru="Песочница" data-en="Sandbox">Песочница</span>
+      <a href="https://blockmerge.nerze.ru" class="game-card" data-genre="sandbox">
+        <span class="game-badge sandbox" data-ru="Песочница" data-en="Sandbox">Песочница</span>
         <div class="game-title">Block Merge</div>
-        <div class="game-desc" data-ru="Тетрис в который можно играть c другом! Ломай блоки набирай очки и побеждай!" data-en="Tetris that you can play with a friend! Break the blocks, score points, and win!">Тетрис в который можно играть c другом! Ломай блоки набирай очки и побеждай!</div>
+        <div class="game-desc" data-ru="Тетрис, в который можно играть с другом! Ломай блоки, набирай очки и побеждай!" data-en="Tetris that you can play with a friend! Break the blocks, score points, and win!">Тетрис, в который можно играть с другом! Ломай блоки, набирай очки и побеждай!</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
 
-      <a href="https://pastura.nerze.ru" class="game-card">
-        <span class="game-badge" data-ru="Настольные" data-en="Board">Настольные</span>
+      <a href="https://pastura.nerze.ru" class="game-card" data-genre="board">
+        <span class="game-badge board" data-ru="Настольные" data-en="Board">Настольные</span>
         <div class="game-title">Pastura</div>
         <div class="game-desc" data-ru="Карточная игра с рейтингом и интересными правилами." data-en="A card game with a rating and interesting rules.">Карточная игра с рейтингом и интересными правилами.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
       </a>
 
-      <a href="https://ozokeet.nerze.ru" class="game-card">
-        <span class="game-badge" data-ru="Экшен" data-en="Action">Экшен</span>
+      <a href="https://ozokeet.nerze.ru" class="game-card" data-genre="action">
+        <span class="game-badge action" data-ru="Экшен" data-en="Action">Экшен</span>
         <div class="game-title">OzoKeet Expedition</div>
         <div class="game-desc" data-ru="Мечта детства сбылась: ты астронавт! Плата за неё — бой в вакууме за пределами станции за вашу жизнь." data-en="Your childhood dream has come true: you’re an astronaut! The price for it is a fight in the vacuum outside the station for your life.">Мечта детства сбылась: ты астронавт! Плата за неё — бой в вакууме за пределами станции за вашу жизнь.</div>
         <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
@@ -251,6 +308,23 @@
     if (saved === 'ru') btns[0].classList.add('active');
     else btns[1].classList.add('active');
     applyLang(saved);
+
+    var filterButtons = document.querySelectorAll('.filter-btn');
+    var gameCards = document.querySelectorAll('.game-card');
+    filterButtons.forEach(function(btn) {
+      btn.addEventListener('click', function() {
+        filterButtons.forEach(function(b) { b.classList.remove('active'); });
+        btn.classList.add('active');
+        var filter = btn.dataset.filter;
+        gameCards.forEach(function(card) {
+          if (filter === 'all' || card.dataset.genre === filter) {
+            card.classList.remove('hidden');
+          } else {
+            card.classList.add('hidden');
+          }
+        });
+      });
+    });
   </script>
 </body>
 </html>
