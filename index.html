@@ -34,6 +34,7 @@
       --bg-1: #0f0c29; --bg-2: #302b63; --bg-3: #24243e;
       --pink: #e94560; --pink-dark: #c23152; --teal: #4ecca3;
       --tg: #0088cc;
+      --max: #7b61ff;
       --glass: rgba(255,255,255,0.06); --glass-border: rgba(255,255,255,0.12);
     }
     html, body { height: 100%; }
@@ -99,6 +100,12 @@
       color: #fff; border: 1px solid var(--glass-border);
     }
     .top-btn.info:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.4); }
+    .top-btn.max {
+      background: linear-gradient(135deg, var(--max), #5a45d6);
+      color: #fff; border: none;
+      box-shadow: 0 4px 18px rgba(123,97,255,0.4);
+    }
+    .top-btn.max:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(123,97,255,0.6); }
     .top-btn svg { width: 16px; height: 16px; }
 
     .scene {
@@ -143,6 +150,19 @@
       box-shadow: 0 6px 24px rgba(0,136,204,0.35);
     }
     .telegram-link:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(0,136,204,0.55); }
+
+    .max-link {
+      display: inline-flex; align-items: center; gap: 10px;
+      margin-top: 14px;
+      padding: 12px 28px;
+      background: linear-gradient(135deg, var(--max), #5a45d6);
+      color: #fff; text-decoration: none;
+      border-radius: 999px;
+      font-size: 15px; font-weight: 700;
+      transition: all 0.3s;
+      box-shadow: 0 6px 24px rgba(123,97,255,0.35);
+    }
+    .max-link:hover { transform: translateY(-3px); box-shadow: 0 10px 32px rgba(123,97,255,0.55); }
 
     .footer { margin-top: 48px; color: #777; font-size: 13px; line-height: 1.9; }
     .footer a { color: #a0a0b8; text-decoration: none; border-bottom: 1px solid transparent; transition: all 0.2s; }
@@ -195,6 +215,10 @@
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 21s-7.5-4.6-10-9.2C.4 8.4 2.3 4.5 6 4.5c2.2 0 3.7 1.3 4.5 2.6.8-1.3 2.3-2.6 4.5-2.6 3.7 0 5.6 3.9 4 7.3C19.5 16.4 12 21 12 21z"/></svg>
       <span data-ru="Поддержать" data-en="Support">Поддержать</span>
     </a>
+    <a href="https://max.ru/join/YeusnAIxwIwsGLyorzd2ouVGghxgTQfUlhVGmcTQ6AA" target="_blank" rel="noopener" class="top-btn max">
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      <span data-ru="MAX" data-en="MAX">MAX</span>
+    </a>
     <a href="apps.html" class="top-btn apps">
       <svg viewBox="0 0 24 24" fill="currentColor"><path d="M21 6H3a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h2.2a2 2 0 0 0 1.6-.8l1.4-1.9a1 1 0 0 1 .8-.4h6a1 1 0 0 1 .8.4l1.4 1.9a2 2 0 0 0 1.6.8H21a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2zM8 13H6v2H4v-2H2v-2h2V9h2v2h2v2zm7.5 1a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3zm3-3a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z"/></svg>
       <span data-ru="Наши приложения" data-en="Our apps">Наши приложения</span>
@@ -212,6 +236,11 @@
     <a href="https://t.me/nerze_ru" target="_blank" rel="noopener" class="telegram-link">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M9.04 15.47l-.38 5.36c.54 0 .78-.23 1.06-.51l2.55-2.44 5.29 3.87c.97.53 1.66.25 1.92-.9L21.9 4.6c.32-1.43-.52-1.99-1.46-1.64L2.5 10.2c-1.4.54-1.38 1.32-.24 1.67l4.6 1.43L17.5 7.5c.5-.33.96-.15.58.18l-8.99 8.12z"/></svg>
       <span data-ru="Наши проекты в Telegram" data-en="Our projects on Telegram">Наши проекты в Telegram</span>
+    </a>
+
+    <a href="https://max.ru/join/YeusnAIxwIwsGLyorzd2ouVGghxgTQfUlhVGmcTQ6AA" target="_blank" rel="noopener" class="max-link">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+      <span data-ru="Мы в MAX" data-en="We are on MAX">Мы в MAX</span>
     </a>
 
     <div class="footer">
