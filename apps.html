@@ -6,7 +6,7 @@
   
   <title>Наши игры и приложения — NERZE</title>
   <meta name="description" content="Список всех игр и приложений от NERZE уже на сайте! Играй бесплатно прямо в браузере.">
-  <meta name="keywords" content="NERZE, игры, приложения, HardWire, Board Games, Ferroid Defense, Quizyleany, Surpa Verse, Block Merge, Pastura, OzoKeet Expedition">
+  <meta name="keywords" content="NERZE, игры, приложения, Board Games, Ferroid Defense, Quizyleany, Surpa Verse, Block Merge, Pastura, OzoKeet Expedition">
 
   <link rel="icon" type="image/png" href="NERZELogo.png">
   <link rel="icon" type="image/x-icon" href="favicon.ico">
@@ -222,10 +222,10 @@
     .footer a { color: #a0a0b8; text-decoration: none; border-bottom: 1px solid transparent; transition: all 0.2s; }
     .footer a:hover { color: #fff; border-bottom-color: #fff; }
   </style>
-</head>
+<link rel="stylesheet" href="style.css"></head>
 <body>
 
-  <div class="topbar">
+  <div class="topbar"><a class="brand" href="index.html">NERZE</a>
     <div class="lang-switch">
       <button class="lang-btn" onclick="setLang('ru', this)">RU</button>
       <button class="lang-btn" onclick="setLang('en', this)">EN</button>
@@ -255,12 +255,7 @@
     <h2 class="section-title" data-ru="Игры" data-en="Games">Игры</h2>
 
     <div class="games-grid" id="games-grid">
-      <a href="https://hardwire.nerze.ru" class="game-card" data-genre="action">
-        <span class="game-badge action" data-ru="Экшен" data-en="Action">Экшен</span>
-        <div class="game-title">HardWire</div>
-        <div class="game-desc" data-ru="Шутер с рейтингом для игры с друзьями." data-en="A shooter with a rating system for playing with friends.">Шутер с рейтингом для игры с друзьями.</div>
-        <span class="game-arrow"><span data-ru="Играть" data-en="Play">Играть</span> →</span>
-      </a>
+      
       
       <a href="https://boardgamesbynverse.nerze.ru" class="game-card" data-genre="board">
         <span class="game-badge board" data-ru="Настольные" data-en="Board">Настольные</span>
@@ -335,7 +330,7 @@
       localStorage.setItem('lang', lang);
       applyLang(lang);
     }
-    function applyLang(lang) {
+    function applyLang(lang) { document.documentElement.lang=lang;
       document.querySelectorAll('[data-ru]').forEach(el => {
         el.textContent = lang === 'ru' ? el.dataset.ru : el.dataset.en;
       });

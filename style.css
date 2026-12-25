@@ -1,0 +1,46 @@
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pink:#b69aff;--teal:#70d8ff}
+body{background:radial-gradient(ellipse at 75% 35%,#241446,transparent 58%),#090914;color:#faf8ff;font:16px 'Segoe UI',Arial,sans-serif;min-height:100vh;padding:0 6vw;display:flex;flex-direction:column}
+body:before,body:after{display:none}
+a{color:inherit;text-decoration:none}
+button{cursor:pointer;font:inherit;color:inherit}
+.topbar{position:relative;inset:auto;width:100%;max-width:1160px;margin:0 auto 36px;padding:22px 0;border-bottom:1px solid #ffffff1a;display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.brand{font-size:20px;font-weight:950;letter-spacing:2px;margin-right:auto;display:flex;align-items:center;gap:9px}
+.brand:before{content:'✦';color:#b099ff;font-size:30px}
+.lang-switch,.social{display:flex;gap:6px}
+.topbar .top-btn,.topbar .lang-btn,.social a{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14px;font-weight:600;background:#ffffff06;color:#edeafa;border:1px solid #ffffff21;border-radius:12px;padding:0 14px;height:40px;box-shadow:none;transition:.2s}
+.topbar .lang-btn{padding:0 9px}
+.topbar .lang-btn.active,.topbar .top-btn:hover,.social a:hover{background:#393055;border-color:#9381da}
+.top-btn svg{width:17px;height:17px}
+.support svg{color:#ff88a9}
+.scene{flex:1;display:grid;grid-template-columns:52% 48%;align-items:center;max-width:1120px;width:100%;margin:auto;padding:55px 0 92px}
+.logo{grid-area:1/2;width:76%;justify-self:center;position:relative}
+.logo img{display:block;width:100%;border-radius:50%;box-shadow:0 0 80px #9045fc55}
+.logo:before,.logo:after{content:'';position:absolute;inset:-8%;border:1px solid #bf9fff55;border-radius:50%}
+.logo:after{inset:-16%;border-color:#b794ff25;background:radial-gradient(circle at 20% 10%,white 2px,#b88aff 4px,transparent 7px),radial-gradient(circle at 90% 80%,white 2px,#8dbaff 4px,transparent 8px)}
+.copy{grid-area:1/1}
+.copy h1{font-size:clamp(64px,9vw,124px);letter-spacing:-.06em;line-height:1;background:linear-gradient(115deg,white 15%,#b49aff 75%);background-clip:text;color:transparent}
+.copy p{font-size:clamp(17px,1.6vw,22px);max-width:23em;line-height:1.55;color:#bfbad3;margin:20px 0 30px}
+.play{display:inline-flex;align-items:center;gap:44px;background:linear-gradient(115deg,#c7acff,#86cfff);color:#110f24;padding:18px 26px;border-radius:15px;font-weight:750;font-size:18px;transition:.2s}
+.play:hover{transform:translateY(-3px);box-shadow:0 8px 36px #a388ff44}
+.social{margin-top:20px;gap:12px}
+.telegram-link svg{color:#51baff}
+.footer{width:100%;max-width:1160px;margin:0 auto;border-top:1px solid #ffffff18;padding:22px 0;display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#aaa5be;font-size:13px;line-height:1.6}
+.footer a:hover{text-decoration:underline}
+.content{width:100%;padding-bottom:30px}
+.content h1{background:linear-gradient(110deg,#fff,#b89dff);background-clip:text;color:transparent}
+.content .game-card{background:linear-gradient(135deg,#211c37,#111121);border-color:#ffffff20;border-radius:22px}
+.content .game-card:hover{box-shadow:0 10px 32px #8453fc33;border-color:#aa92ff}
+.content .games-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr))}
+@media(max-width:800px){
+.topbar{justify-content:center;margin-bottom:24px;gap:6px;padding:14px 0}
+.brand{width:100%;justify-content:center}
+.topbar .top-btn,.topbar .lang-btn{padding:0 8px;font-size:12px;gap:4px}
+.scene{display:flex;flex-direction:column;justify-content:center;text-align:center;padding:32px 0 48px;gap:44px}
+.logo{width:min(52vw,240px)}
+.social,.footer{justify-content:center;text-align:center}
+.copy p{margin:14px auto 22px}
+.info span:first-child{display:none}
+}
+.modal{max-height:90vh;overflow:auto}
+@media(max-width:480px){.brand{width:calc(100% - 100px);justify-content:flex-start}.topbar{row-gap:12px}.topbar .top-btn{flex:1;padding:0 4px}}
